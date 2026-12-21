@@ -12,36 +12,19 @@ version = mod_version
 group = mod_group_id
 
 repositories {
+    maven {
+        url = 'https://www.cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
     exclusiveContent {
         forRepository {
             ivy {
-                url = 'https://github.com/dannykim2011/DynamicTreesPlus/releases/download'
-                patternLayout { artifact "${minecraft_version}-[revision]/[module]-${minecraft_version}-[revision].[ext]" }
+                url = uri('https://github.com/dannykim2011/DynamicTreesPlus/releases/download')
+                patternLayout { artifact '[revision]/[artifact]-[revision].[ext]' }
                 metadataSources { artifact() }
             }
         }
-        filter { includeModule 'com.dannykim', 'dynamictreesplus' }
-    }
-    maven {
-        url = 'https://maven.neoforged.net/releases/'
-    }
-    maven {
-        url = 'https://www.cursemaven.com'
-        content {
-            includeGroup 'curse.maven'
-        }
-    }
-    maven {
-        url = 'https://harleyoconnor.com/maven'
-    }
-    maven {
-        url = 'https://api.modrinth.com/maven'
-        content {
-            includeGroup 'maven.modrinth'
-        }
-    }
-    maven {
-        url = 'https://maven.parchmentmc.org'
+        filter { includeModule 'com.github.dannykim2011', 'dynamictreesplus' }
     }
     mavenCentral()
 }
@@ -111,8 +94,8 @@ neoForge {
 }
 
 dependencies {
-    implementation "com.dtteam.dynamictrees:dynamictrees-neoforge-${minecraft_version}:${dynamic_trees_version}"
-    compileOnly "com.dannykim:dynamictreesplus:${dynamic_trees_plus_version}"
+    implementation "curse.maven:dynamictrees-252818:${dynamic_trees_file_id}"
+    compileOnly "com.github.dannykim2011:dynamictreesplus:${minecraft_version}-${dynamic_trees_plus_version}"
     implementation "curse.maven:betternether-neoforge-1422293:${betternether_file_id}"
     implementation "curse.maven:bclib-neoforge-1422283:${bclib_file_id}"
     implementation "curse.maven:worldweaver-neoforge-1422284:${worldweaver_file_id}"
